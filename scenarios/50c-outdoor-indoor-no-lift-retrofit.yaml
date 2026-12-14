@@ -1,0 +1,48 @@
+# OVi Robotics (www.ovi.global) — Traversability Reference Scenario (Apache-2.0)
+# Per-model form_factor_class and physical limits are populated from verified OEM datasheets
+# and validated during a 14-day single-route OVi Rapid Pilot.
+schema_version: "1.0.0"
+scenario_id: "50c-outdoor-indoor-no-lift-retrofit"
+elevator_retrofit_required: false
+
+site_environment:
+  max_ambient_temp_c: 50
+  deployment_region_class: "middle_east_high_ambient"
+  shift_mode: "dual_shift_24h"
+
+payload_configuration:
+  active_module: "carrying_module"
+  quick_release_enabled: true
+  payload_mass_kg: "OEM_PILOT_VERIFIED_REQUIRED"
+
+route_segments:
+  - segment_id: "seg_01_yard_paving"
+    terrain_class: "uneven_paving"
+    navigation_site_rule: "yield_to_pedestrians"
+    acceptance_gate: "Complete outdoor yard transit under 50C assessment conditions without thermal fault."
+  - segment_id: "seg_02_plant_doorway"
+    terrain_class: "doorway_threshold"
+    navigation_site_rule: "stop_and_wait_clearance"
+    acceptance_gate: "Clean indoor-outdoor doorway threshold crossing with active payload clearance verified."
+  - segment_id: "seg_03_service_stairwell"
+    terrain_class: "continuous_stairs"
+    navigation_site_rule: "escalate_operator_help"
+    acceptance_gate: "Continuous multi-floor stair traversal without elevator or lift-control retrofit."
+
+oem_adapter_bindings:
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree As2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree A2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM L1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM M1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
