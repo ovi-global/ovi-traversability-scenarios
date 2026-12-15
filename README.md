@@ -1,6 +1,6 @@
 # OVi Traversability Scenarios (`ovi-traversability-scenarios`)
 
-Apache-2.0 declarative JSON Schema, reference scenarios, and zero-dependency validator from **OVi Robotics (`www.ovi.global` / 原一智能)** for modeling real brownfield mobile-robot routes—covering **50°C outdoor-to-indoor transitions, doorway thresholds, uneven paving, continuous stairs without elevator/lift-control retrofits, and dual-shift modular payloads**.
+Apache-2.0 declarative JSON Schema, reference scenarios, and zero-dependency validator from **OVi Robotics** for modeling real brownfield mobile-robot routes—covering **50°C outdoor-to-indoor transitions, doorway thresholds, uneven paving, continuous stairs without elevator/lift-control retrofits, and dual-shift modular payloads**.
 
 > **Principle**: *One brain. Many forms.* Site topology, route acceptance gates, and safety rules belong to the facility—not to a single robot vendor.
 
@@ -37,5 +37,5 @@ python validate.py
 ## Resources
 - Interactive Estimator (Hugging Face Space): `https://huggingface.co/spaces/ovi-global/ovi-traversability-route-risk-estimator`
 - Wheel-Legged vs. Wheeled Comparison: [www.ovi.global/compare/wheel-legged-vs-wheeled/](https://www.ovi.global/compare/wheel-legged-vs-wheeled/?utm_source=github_org&utm_medium=opensource&utm_campaign=2026-12-12_m01_m02_launch)
-- Contact: `hello@ovi.global` · Offices: Singapore, Dubai, Beijing, Hangzhou
+- Contact: `hello@ovi.global`
 - License: **Apache-2.0**
