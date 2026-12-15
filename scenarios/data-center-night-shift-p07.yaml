@@ -1,0 +1,49 @@
+# OVi Robotics (www.ovi.global) — Traversability Reference Scenario (Apache-2.0)
+# Data Center Grey-Space Night Inspection + Work Order P-07 Parallel Parts Handover.
+# Per-model form_factor_class and physical limits are populated from verified OEM datasheets
+# and validated during a 14-day single-route OVi Rapid Pilot.
+schema_version: "1.0.0"
+scenario_id: "data-center-night-shift-p07"
+elevator_retrofit_required: false
+
+site_environment:
+  max_ambient_temp_c: 40
+  deployment_region_class: "temperate_industrial"
+  shift_mode: "night_inspection_22_08"
+
+payload_configuration:
+  active_module: "video_and_sensing_thermal_optical"
+  quick_release_enabled: true
+  payload_mass_kg: "OEM_PILOT_VERIFIED_REQUIRED"
+
+route_segments:
+  - segment_id: "seg_01_parts_cage_corridor"
+    terrain_class: "indoor_corridor"
+    navigation_site_rule: "yield_to_pedestrians"
+    acceptance_gate: "Complete spare-parts cage dispatch under Work Order P-07 while yielding cleanly to active night-shift staff."
+  - segment_id: "seg_02_grey_space_threshold"
+    terrain_class: "doorway_threshold"
+    navigation_site_rule: "stop_and_wait_clearance"
+    acceptance_gate: "Clear fire-door threshold into electrical/cooling grey space with thermal and optical sensor line-of-sight verified."
+  - segment_id: "seg_03_mezzanine_service_stairs"
+    terrain_class: "continuous_stairs"
+    navigation_site_rule: "escalate_operator_help"
+    acceptance_gate: "Traverse continuous service stairs without elevator retrofit; escalate immediately to operator if corridor or door is locked."
+
+oem_adapter_bindings:
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree As2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree A2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM L1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM M1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
