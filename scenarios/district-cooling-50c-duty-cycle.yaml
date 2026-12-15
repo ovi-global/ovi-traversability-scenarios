@@ -1,0 +1,49 @@
+# OVi Robotics (www.ovi.global) — Traversability Reference Scenario (Apache-2.0)
+# 50C District Cooling Plant Duty Cycles, Wet Condensate Grates & High-Noise Escalation.
+# Per-model form_factor_class and physical limits are populated from verified OEM datasheets
+# and validated during a 14-day single-route OVi Rapid Pilot.
+schema_version: "1.0.0"
+scenario_id: "district-cooling-50c-duty-cycle"
+elevator_retrofit_required: false
+
+site_environment:
+  max_ambient_temp_c: 50
+  deployment_region_class: "middle_east_high_ambient"
+  shift_mode: "dual_shift_24h"
+
+payload_configuration:
+  active_module: "video_and_sensing_thermal_optical"
+  quick_release_enabled: true
+  payload_mass_kg: "OEM_PILOT_VERIFIED_REQUIRED"
+
+route_segments:
+  - segment_id: "seg_01_chiller_yard_heat_soak"
+    terrain_class: "outdoor_yard"
+    navigation_site_rule: "proceed_nominal"
+    acceptance_gate: "Complete bounded outdoor chiller-yard thermal loop under 50C assessment conditions and return to shaded charging dock before actuator derating threshold."
+  - segment_id: "seg_02_condensate_grate_threshold"
+    terrain_class: "doorway_threshold"
+    navigation_site_rule: "stop_and_wait_clearance"
+    acceptance_gate: "Cross wet condensate drainage grate and plant-room lip with stable traction and verified thermal-optical sensor alignment."
+  - segment_id: "seg_03_pump_hall_high_noise_aisle"
+    terrain_class: "indoor_corridor"
+    navigation_site_rule: "escalate_operator_help"
+    acceptance_gate: "Navigate narrow pump-hall aisle and escalate blocked maintenance zones via telemetry and visual status rather than audio-only alerts."
+
+oem_adapter_bindings:
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree As2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "Unitree Robotics"
+    platform_id: "Unitree A2-W"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM L1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
+  - oem: "GENISOM AI"
+    platform_id: "GENISOM M1"
+    form_factor_class: "OEM_DATASHEET_CONFIRMED"
+    datasheet_verified: false
